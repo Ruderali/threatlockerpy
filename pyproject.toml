@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "threatlockerpy"
+dynamic = ["version"]
+description = "Python client for the ThreatLocker Portal API: organizations, computers, approval requests, applications and the action log"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Rowan", email = "brookerowan@gmail.com"}
+]
+keywords = ["threatlocker", "msp", "api", "sdk", "application-control", "allowlisting"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Systems Administration",
+    "Typing :: Typed",
+]
+dependencies = [
+    "mspcore>=0.1,<0.2",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "responses>=0.23.0",
+    "ruff>=0.1",
+    "black>=23.0",
+    "mypy>=1.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/Ruderali/threatlockerpy"
+
+[tool.hatch.version]
+path = "src/threatlockerpy/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/threatlockerpy"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.mypy]
+python_version = "3.9"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
