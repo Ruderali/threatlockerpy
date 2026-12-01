@@ -1,0 +1,38 @@
+openapi: 3.2.0
+info:
+  title: Portal Threat Locker Version API
+  version: v1.0.0
+security:
+- Authorization: []
+  ManagedOrganizationId: []
+  OverrideManagedOrganizationId: []
+tags:
+- name: ThreatLockerVersion
+paths:
+  /portalapi/ThreatLockerVersion/ThreatLockerVersionGetForDropdownList:
+    get:
+      tags:
+      - ThreatLockerVersion
+      summary: Get Threatlocker Versions
+      responses:
+        '200':
+          description: OK
+      operationId: getPortalapiThreatLockerVersionThreatLockerVersionGetForDropdownList
+      x-operation-id-source: derived
+components:
+  securitySchemes:
+    Authorization:
+      type: apiKey
+      description: Please insert Standard Authorization header.
+      name: Authorization
+      in: header
+    ManagedOrganizationId:
+      type: apiKey
+      description: Please insert Managed Organization Id.
+      name: ManagedOrganizationId
+      in: header
+    OverrideManagedOrganizationId:
+      type: apiKey
+      description: Please insert Managed Organization Id.
+      name: OverrideManagedOrganizationId
+      in: header

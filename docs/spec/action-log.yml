@@ -1,0 +1,2289 @@
+openapi: 3.2.0
+info:
+  title: Portal Action Log API
+  version: v1.0.0
+security:
+- Authorization: []
+  ManagedOrganizationId: []
+  OverrideManagedOrganizationId: []
+tags:
+- name: Action Log
+paths:
+  /portalapi/ActionLog/ActionLogGetByParametersV2:
+    post:
+      tags:
+      - Action Log
+      summary: Get Action Logs By Parameters
+      description: 'Parameters Values:
+
+
+        {
+
+        "ActionType": "execute | install | network | registry | read | write | move |
+
+        delete | baseline | powershell | elevate | configuration | dns",
+
+        "SourceTableId": "ActionLog = 1 | DenyActionLog = 2 | BaselineActionLog = 3 | EventLogActionLog = 4",
+
+        "ActionId": "Permit = 1 | Deny = 2 | DenyOptionToRequest = 3 | InstallMode = 4 | MissingCoreFiles = 5 | Ringfenced = 6 | AnyDeny = 7",
+
+        "GroupBy": "FullPath = path | Hash = hash | SourceIp = sourceip | Cert = cert | Hostname = hostname | Username = username | ProcessPath = process"
+
+        }'
+      parameters:
+      - name: usenewsearch
+        in: header
+        schema:
+          type: string
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActionLogParamsDto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/ActionLogParamsDto'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/ActionLogParamsDto'
+      responses:
+        '200':
+          description: OK
+      operationId: postPortalapiActionLogActionLogGetByParametersV2
+      x-operation-id-source: derived
+  /portalapi/ActionLog/ActionLogGetAllForFileHistory:
+    get:
+      tags:
+      - Action Log
+      summary: Get All File History by hostname and fullpath
+      description: 'Parameters Values:
+
+
+        {
+
+        "sourceTableId": "ActionLog = 1 | DenyActionLog = 2 | BaselineActionLog = 3 | EventLogActionLog = 4"
+
+        }'
+      parameters:
+      - name: sourceTableId
+        in: query
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - name: hostname
+        in: query
+        description: ''
+        schema:
+          type: string
+      - name: fullPath
+        in: query
+        description: ''
+        schema:
+          type: string
+      - name: pageNumber
+        in: query
+        description: ''
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: pageSize
+        in: query
+        description: ''
+        schema:
+          type: integer
+          format: int32
+          default: 25
+      responses:
+        '200':
+          description: OK
+      operationId: getPortalapiActionLogActionLogGetAllForFileHistory
+      x-operation-id-source: derived
+  /portalapi/ActionLog/ActionLogGetAllForFileHistoryV2:
+    get:
+      tags:
+      - Action Log
+      summary: Get All File History by hostname and fullpath
+      description: 'Parameters Values:
+
+
+        {
+
+        "sourceTableId": "ActionLog = 1 | DenyActionLog = 2 | BaselineActionLog = 3 | EventLogActionLog = 4"
+
+        }'
+      parameters:
+      - name: sourceTableId
+        in: query
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - name: hostname
+        in: query
+        description: ''
+        schema:
+          type: string
+      - name: fullPath
+        in: query
+        description: ''
+        schema:
+          type: string
+      - name: computerId
+        in: query
+        description: ''
+        schema:
+          type: string
+          format: uuid
+      - name: pageNumber
+        in: query
+        description: ''
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: pageSize
+        in: query
+        description: ''
+        schema:
+          type: integer
+          format: int32
+          default: 25
+      responses:
+        '200':
+          description: OK
+      operationId: getPortalapiActionLogActionLogGetAllForFileHistoryV2
+      x-operation-id-source: derived
+  /portalapi/ActionLog/ActionLogGetById:
+    get:
+      tags:
+      - Action Log
+      summary: Get Action Logs by Id
+      description: 'Parameters Values:
+
+
+        {
+
+        "sourceTableId": "ActionLog = 1 | DenyActionLog = 2 | BaselineActionLog = 3 | EventLogActionLog = 4"
+
+        }'
+      parameters:
+      - name: actionLogId
+        in: query
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      - name: sourceTableId
+        in: query
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - name: addToApplication
+        in: query
+        description: ''
+        schema:
+          type: boolean
+          default: false
+      responses:
+        '200':
+          description: OK
+      operationId: getPortalapiActionLogActionLogGetById
+      x-operation-id-source: derived
+  /portalapi/ActionLog/ActionLogGetByIdV2:
+    get:
+      tags:
+      - Action Log
+      parameters:
+      - name: eActionLogId
+        in: query
+        schema:
+          type: string
+      - name: sourceTableId
+        in: query
+        schema:
+          type: integer
+          format: int32
+      - name: addToApplication
+        in: query
+        schema:
+          type: boolean
+          default: false
+      - name: getAllParents
+        in: query
+        schema:
+          type: boolean
+          default: false
+      - name: openedFromLink
+        in: query
+        schema:
+          type: boolean
+          default: false
+      responses:
+        '200':
+          description: OK
+      summary: Get portalapi action log action log get by id v2
+      x-summary-source: derived
+      operationId: getPortalapiActionLogActionLogGetByIdV2
+      x-operation-id-source: derived
+  /portalapi/ActionLog/ActionLogGetTestingEnvironmentDetailsById:
+    post:
+      tags:
+      - Action Log
+      summary: Get Testing Environment Details For VDI HyperV
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FileDownloadDetailsDto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/FileDownloadDetailsDto'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/FileDownloadDetailsDto'
+      responses:
+        '200':
+          description: OK
+      operationId: postPortalapiActionLogActionLogGetTestingEnvironmentDetailsById
+      x-operation-id-source: derived
+  /portalapi/ActionLog/ActionLogGetPolicyConditionsForPermitApplication:
+    post:
+      tags:
+      - Action Log
+      summary: Get Policy Conditions For Permit Application
+      description: 'Parameters Values:
+
+
+        {
+
+        "OSType": "All = 0 | Windows = 1 | MAC = 2 | Linux = 3"
+
+        "ActionType": "None = 0 | BaseLine = 1 | Configuration = 2 | Delete = 3 | Elevation = 4 | Execute = 5 |
+
+        Install = 6 | Move = 7 | Network = 8 | NewProcess = 9 | Powershell = 10 | Read = 11 |
+
+        Registry = 12 | Uninstall = 13 | Write = 14 | OSEventLog = 15",
+
+        }'
+      parameters:
+      - name: usenewsearch
+        in: header
+        schema:
+          type: string
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PermitApplicationDto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/PermitApplicationDto'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/PermitApplicationDto'
+      responses:
+        '200':
+          description: OK
+      operationId: postPortalapiActionLogActionLogGetPolicyConditionsForPermitApplication
+      x-operation-id-source: derived
+  /portalapi/ActionLog/ActionLogGetSearchString:
+    post:
+      tags:
+      - Action Log
+      summary: Get Search String (This is for save search)
+      description: 'Parameters Values:
+
+
+        {
+
+        "ActionType": "None = 0 | BaseLine = 1 | Configuration = 2 | Delete = 3 | Elevation = 4 | Execute = 5 |
+
+        Install = 6 | Move = 7 | Network = 8 | NewProcess = 9 | Powershell = 10 | Read = 11 |
+
+        Registry = 12 | Uninstall = 13 | Write = 14 | OSEventLog = 15",
+
+        "SourceTableId": "ActionLog = 1 | DenyActionLog = 2 | BaselineActionLog = 3 | EventLogActionLog = 4",
+
+        "ActionId": "Permit = 1 | Deny = 2 | DenyOptionToRequest = 3 | InstallMode = 4 | MissingCoreFiles = 5 | Ringfenced = 6 | AnyDeny = 7",
+
+        "GroupBy": "FullPath = path | Hash = hash | SourceIp = sourceip | Cert = cert | Hostname = hostname | Username = username | ProcessPath = process"
+
+        }'
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActionLogParamsDto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/ActionLogParamsDto'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/ActionLogParamsDto'
+      responses:
+        '200':
+          description: OK
+      operationId: postPortalapiActionLogActionLogGetSearchString
+      x-operation-id-source: derived
+  /portalapi/ActionLog/ActionLogGetFileDownloadDetailsById:
+    get:
+      tags:
+      - Action Log
+      parameters:
+      - name: eActionLogId
+        in: query
+        schema:
+          type: string
+      - name: sourceTableId
+        in: query
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: OK
+      summary: Get portalapi action log action log get file download details by id
+      x-summary-source: derived
+      operationId: getPortalapiActionLogActionLogGetFileDownloadDetailsById
+      x-operation-id-source: derived
+components:
+  schemas:
+    Int32ObjectKeyValuePair:
+      type: object
+      properties:
+        key:
+          type: integer
+          format: int32
+        value: {}
+      additionalProperties: false
+    SystemAuditItem:
+      type: object
+      properties:
+        organizationId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        userId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        username:
+          type:
+          - string
+          - 'null'
+          default: ''
+        action:
+          type:
+          - string
+          - 'null'
+          default: ''
+        ipAddress:
+          type:
+          - string
+          - 'null'
+          default: ''
+        effectiveAction:
+          type:
+          - string
+          - 'null'
+          default: ''
+        details:
+          $ref: '#/components/schemas/SystemAuditDetails'
+        masterViewOnly:
+          type: boolean
+        dateTime:
+          type: string
+          format: date-time
+        systemAuditId:
+          type: string
+          format: uuid
+        systemAuditObjectTypeId:
+          type:
+          - integer
+          - 'null'
+          format: int32
+        organizationName:
+          type:
+          - string
+          - 'null'
+        ticketNumber:
+          type:
+          - string
+          - 'null'
+          default: ''
+        notes:
+          type:
+          - string
+          - 'null'
+          default: ''
+      additionalProperties: false
+    NetworkExclusionDto:
+      type: object
+      properties:
+        policyId:
+          type: string
+          format: uuid
+        tagPrefixTypeId:
+          type: integer
+          format: int32
+        value:
+          type:
+          - string
+          - 'null'
+      additionalProperties: false
+    SystemAuditDetails:
+      type: object
+      properties:
+        page:
+          type:
+          - string
+          - 'null'
+          default: ''
+        function:
+          type:
+          - string
+          - 'null'
+          default: ''
+        objectId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        details:
+          type:
+          - string
+          - 'null'
+          default: ''
+      additionalProperties: false
+    ThreatLockerCertDto:
+      type: object
+      properties:
+        sha:
+          type:
+          - string
+          - 'null'
+          default: ''
+        subject:
+          type:
+          - string
+          - 'null'
+          default: ''
+        validCert:
+          type: boolean
+        digestmismatch:
+          type: integer
+          format: int32
+      additionalProperties: false
+    ApprovalRequestDto:
+      type: object
+      properties:
+        statusIdEscalatedToMSP:
+          type: integer
+          format: int32
+        statusIdEscalatedByCustomer:
+          type: integer
+          format: int32
+        masterOrganizationId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        approvedBy:
+          type:
+          - string
+          - 'null'
+          default: ''
+        approvalRequestId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        dateTime:
+          type: string
+          format: date-time
+        path:
+          type:
+          - string
+          - 'null'
+          default: ''
+        hash:
+          type:
+          - string
+          - 'null'
+          default: ''
+        username:
+          type:
+          - string
+          - 'null'
+          default: ''
+        hostname:
+          type:
+          - string
+          - 'null'
+          default: ''
+        statusId:
+          type: integer
+          format: int32
+        computerId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        organizationName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        json:
+          type:
+          - string
+          - 'null'
+          default: ''
+        ticketId:
+          type:
+          - string
+          - 'null'
+          default: ''
+        requestor:
+          type:
+          - string
+          - 'null'
+          default: ''
+        requestorReason:
+          type:
+          - string
+          - 'null'
+          default: ''
+        requestorEmailAddress:
+          type:
+          - string
+          - 'null'
+          default: ''
+        comments:
+          type:
+          - string
+          - 'null'
+          default: ''
+        actionDate:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        organizationId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        multiLevelApprovalRequestId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        approvalNumber:
+          type: integer
+          format: int32
+        approvedByTierLevel:
+          type: integer
+          format: int32
+        tempPolicyId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        policyId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        tempApplicationId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        applicationId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        multiLevelApprovalStatusId:
+          type: integer
+          format: int32
+        initialApprovalTierLevel:
+          type: integer
+          format: int32
+        approvalCount:
+          type: integer
+          format: int32
+        pendingTierLevel:
+          type: integer
+          format: int32
+        hasPendingApprovalRequest:
+          type: boolean
+        ipAddress:
+          type:
+          - string
+          - 'null'
+          default: ''
+        isAssigned:
+          type:
+          - boolean
+          - 'null'
+          default: false
+          readOnly: true
+        assigneeUserId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        threatLockerDataCenterId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        instanceName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        assigneeUsername:
+          type:
+          - string
+          - 'null'
+          default: ''
+        assigneeFirstName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        assigneeLastname:
+          type:
+          - string
+          - 'null'
+          default: ''
+        threatLockerActionDto:
+          $ref: '#/components/schemas/ThreatLockerActionDto'
+        notes:
+          type:
+          - string
+          - 'null'
+          default: ''
+        signature:
+          type:
+          - string
+          - 'null'
+          default: ''
+        tlInstructions:
+          type:
+          - string
+          - 'null'
+          default: ''
+        suggestCustomRule:
+          type:
+          - boolean
+          - 'null'
+        authorizeForPermit:
+          type:
+          - boolean
+          - 'null'
+        portalApiUrl:
+          type:
+          - string
+          - 'null'
+          default: ''
+        cyberHeroManagementConfigured:
+          type: boolean
+        maxTriggeredStartDate:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        isEscalatedByCyberHero:
+          type: boolean
+          readOnly: true
+        isEscalatedByCustomer:
+          type: boolean
+          readOnly: true
+        ticketApprovalManager:
+          type:
+          - string
+          - 'null'
+          default: ''
+        showMfaChallenge:
+          type: boolean
+        showMfaRegistration:
+          type: boolean
+        linkedMfaUser:
+          type:
+          - string
+          - 'null'
+        serialNumber:
+          type:
+          - string
+          - 'null'
+          default: ''
+        approvalRequestTimerDto:
+          $ref: '#/components/schemas/ApprovalRequestTimerDto'
+        canRequestNewBuiltIn:
+          type: boolean
+          default: false
+        isAssigneeLoggedIntoMaster:
+          type: boolean
+          default: false
+        retrievedAssigneeUsername:
+          type: boolean
+        count:
+          type: integer
+          format: int32
+        assigneeOrganizationId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          default: null
+      additionalProperties: false
+    AdvRFPolicy:
+      type: object
+      properties:
+        hideCustomRules:
+          type: boolean
+        restrictApplicationSpawning:
+          type: boolean
+        restrictRegistryAccess:
+          type: boolean
+        restrictFileAccess:
+          type: boolean
+        restrictNetworkAccess:
+          type: boolean
+        restrictApplication:
+          type: boolean
+        rfFilePolicy:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/FilePolicy'
+        rfNetworkPolicy:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/NetworkPolicy'
+        rfRegistryPolicy:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/RegistryPolicy'
+        rfAssociatedApplicationPolicy:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/AssociatedApplicationPolicy'
+      additionalProperties: false
+    ThreatLockerItemDto:
+      type: object
+      properties:
+        d:
+          type: string
+          format: date-time
+        u:
+          type:
+          - string
+          - 'null'
+          description: Username
+          default: ''
+        pid:
+          type:
+          - string
+          - 'null'
+          description: PolicyID
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        pn:
+          type:
+          - string
+          - 'null'
+          description: PolicyName
+          default: ''
+        at:
+          type: integer
+          description: ActionType
+          format: int32
+        aid:
+          type: integer
+          description: ActionID
+          format: int32
+        a:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/Int32ObjectKeyValuePair'
+          description: Attribute
+      additionalProperties: false
+    PermitPolicyConditions:
+      type: object
+      properties:
+        useExistingPolicy:
+          type: boolean
+        createManualPolicy:
+          type: boolean
+        manualOptions:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/PolicyManualOption'
+        ruleId:
+          type: integer
+          format: int32
+        certSubjects:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+          default: '[]'
+        createdByProcesses:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+          default: '[]'
+        disableProtection:
+          type: boolean
+          readOnly: true
+        includedAdditionalFiles:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/ActionLogDto'
+      additionalProperties: false
+    RegistryPolicy:
+      type: object
+      properties:
+        registryPolicyId:
+          type:
+          - string
+          - 'null'
+        path:
+          type:
+          - string
+          - 'null'
+        action:
+          type: integer
+          description: 1 = Permit, 2 = Deny
+          format: int32
+        permission:
+          type: integer
+          description: 1 = Read, 2 = Write
+          format: int32
+      additionalProperties: false
+    ActionLogCreatedByProcessesDto:
+      type: object
+      properties:
+        createdByProcess:
+          type:
+          - string
+          - 'null'
+          default: ''
+        count:
+          type: integer
+          format: int32
+      additionalProperties: false
+    ActionLogParamsDto:
+      type: object
+      properties:
+        actionType:
+          type:
+          - string
+          - 'null'
+          default: null
+        sourceTableId:
+          type: integer
+          format: int32
+          default: 1
+        actionLogId:
+          type:
+          - integer
+          - 'null'
+          format: int64
+          default: null
+        policyId:
+          type: string
+          format: uuid
+          default: null
+        actionId:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          default: null
+        filter:
+          type:
+          - string
+          - 'null'
+          default: null
+        showChildOrganizations:
+          type: boolean
+          default: false
+        simulateDeny:
+          type: boolean
+          default: false
+        onlyTrueDenies:
+          type: boolean
+          default: false
+        username:
+          type:
+          - string
+          - 'null'
+          default: null
+        hostname:
+          type:
+          - string
+          - 'null'
+          default: ''
+        processId:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          default: null
+        fullPath:
+          type:
+          - string
+          - 'null'
+          default: ''
+        deviceType:
+          type:
+          - string
+          - 'null'
+          default: null
+        dateTime:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+            format: date-time
+          default: null
+        groupBy:
+          type:
+          - string
+          - 'null'
+          default: null
+        pageNumber:
+          type: integer
+          format: int32
+          default: 1
+        pageSize:
+          type: integer
+          format: int32
+          default: 25
+        paramsFieldsDto:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/ParamsFieldsDto'
+        startDate:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        endDate:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        dateTimeLastImported:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        showTotalCount:
+          type: boolean
+        getNewCount:
+          type: boolean
+        exportMode:
+          type: boolean
+        totalRows:
+          type: integer
+          format: int32
+        useEId:
+          type: boolean
+        lastSortValue:
+          type: integer
+          format: int64
+        sortBy:
+          type:
+          - string
+          - 'null'
+          default: ''
+        sortDescending:
+          type: boolean
+          default: true
+        groupBys:
+          type:
+          - array
+          - 'null'
+          items:
+            type: integer
+            format: int32
+        actionTypes:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+        showKnownThreatsOnly:
+          type: boolean
+        hasPolicyId:
+          type: boolean
+          default: false
+      additionalProperties: false
+    FilePolicy:
+      type: object
+      properties:
+        filePolicyId:
+          type:
+          - string
+          - 'null'
+        path:
+          type:
+          - string
+          - 'null'
+        action:
+          type: integer
+          description: 1 = Permit, 2 = Deny
+          format: int32
+        permission:
+          type: integer
+          description: 1 = Read, 2 = Write
+          format: int32
+      additionalProperties: false
+    ThreatLockerActionDto:
+      type: object
+      properties:
+        fullpath:
+          type:
+          - string
+          - 'null'
+          default: ''
+        policyid:
+          type:
+          - string
+          - 'null'
+          default: ''
+        username:
+          type:
+          - string
+          - 'null'
+          default: ''
+        actionid:
+          type: integer
+          format: int32
+        hash:
+          type:
+          - string
+          - 'null'
+          default: ''
+        processName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        certs:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/ThreatLockerCertDto'
+        applicationId:
+          type:
+          - string
+          - 'null'
+          default: ''
+        datetime:
+          type: string
+          format: date-time
+        logAction:
+          type: boolean
+        SerialNumber:
+          type:
+          - string
+          - 'null'
+          default: ''
+        deviceType:
+          type:
+          - string
+          - 'null'
+          default: ''
+        actionType:
+          type:
+          - string
+          - 'null'
+          default: ''
+        size:
+          type: integer
+          format: int64
+        processId:
+          type: integer
+          format: int32
+        ringFence:
+          type: boolean
+        policyName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        applicationName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        encryptionStatus:
+          type: integer
+          format: int32
+        installedBy:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+          default: '[]'
+        monitorOnly:
+          type: boolean
+        notes:
+          type:
+          - string
+          - 'null'
+          default: ''
+        sha256:
+          type:
+          - string
+          - 'null'
+          default: ''
+        ringfencePolicyId:
+          type:
+          - string
+          - 'null'
+          default: ''
+        remotePresence:
+          type: boolean
+        organizationId:
+          type:
+          - string
+          - 'null'
+          default: ''
+        hostname:
+          type:
+          - string
+          - 'null'
+          default: ''
+        computerId:
+          type:
+          - string
+          - 'null'
+          default: ''
+        manufacturer:
+          type:
+          - string
+          - 'null'
+          default: ''
+        osType:
+          type: integer
+          format: int32
+        destinationIP:
+          type:
+          - string
+          - 'null'
+          default: ''
+        DomainName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        organizationName:
+          type:
+          - string
+          - 'null'
+          default: ''
+      additionalProperties: false
+    ComputerGroupItemDto:
+      type: object
+      properties:
+        computerGroupId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        name:
+          type:
+          - string
+          - 'null'
+          default: ''
+        organizationId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        organizationName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        default:
+          type:
+          - boolean
+          - 'null'
+        osType:
+          type: integer
+          format: int32
+        isGlobal:
+          type: boolean
+      additionalProperties: false
+    PermitMatchingApplications:
+      type: object
+      properties:
+        hasMatchingApplication:
+          type: boolean
+        useMatchingApplication:
+          type: boolean
+        matchingApplication:
+          $ref: '#/components/schemas/ApplicationOnlineDto'
+        useExistingApplication:
+          type: boolean
+        existingApplication:
+          $ref: '#/components/schemas/ApplicationOnlineDto'
+        useNewApplication:
+          type: boolean
+        newApplicationName:
+          type:
+          - string
+          - 'null'
+          default: ''
+      additionalProperties: false
+    PermitAdminNotes:
+      type: object
+      properties:
+        ticket:
+          type:
+          - string
+          - 'null'
+          default: ''
+        requestorEmail:
+          type:
+          - string
+          - 'null'
+          default: ''
+        comments:
+          type:
+          - string
+          - 'null'
+          default: ''
+      additionalProperties: false
+    Certificate:
+      type: object
+      properties:
+        subject:
+          type:
+          - string
+          - 'null'
+          default: ''
+        sha:
+          type:
+          - string
+          - 'null'
+          default: ''
+        value:
+          type:
+          - string
+          - 'null'
+          default: ''
+        validCert:
+          type: boolean
+      additionalProperties: false
+    AssociatedApplicationPolicy:
+      type: object
+      properties:
+        name:
+          type:
+          - string
+          - 'null'
+        applicationId:
+          type:
+          - string
+          - 'null'
+        osType:
+          type: integer
+          format: int32
+      additionalProperties: false
+    FileDownloadDetailsDto:
+      type: object
+      properties:
+        approvalRequestId:
+          type: string
+          format: uuid
+        filename:
+          type:
+          - string
+          - 'null'
+        fileUrl:
+          type:
+          - string
+          - 'null'
+        eActionLogId:
+          type:
+          - string
+          - 'null'
+        sourceTableId:
+          type:
+          - integer
+          - 'null'
+          format: int32
+      additionalProperties: false
+    ApplicationOnlineDto:
+      type: object
+      properties:
+        name:
+          type:
+          - string
+          - 'null'
+          default: ''
+        applicationName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        applicationId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        organizationId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        organizationName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        osType:
+          type: integer
+          format: int32
+        suggestedPolicyId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        status:
+          type: integer
+          format: int32
+        isMaintained:
+          type: boolean
+        researchApplicationId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+      additionalProperties: false
+    PermitPolicyLevel:
+      type: object
+      properties:
+        canUseEntireOrganization:
+          type: boolean
+        toEntireOrganization:
+          type: boolean
+        toComputerGroup:
+          type: boolean
+        selectedComputerGroup:
+          $ref: '#/components/schemas/ComputerGroupItemDto'
+        toComputer:
+          type: boolean
+      additionalProperties: false
+    OrganizationParentsDto:
+      type: object
+      properties:
+        organizationId:
+          type: string
+          format: uuid
+        displayName:
+          type:
+          - string
+          - 'null'
+      additionalProperties: false
+    PolicyManualOption:
+      type: object
+      properties:
+        fullPath:
+          type:
+          - string
+          - 'null'
+          default: ''
+        processPath:
+          type:
+          - string
+          - 'null'
+          default: ''
+        cert:
+          type:
+          - string
+          - 'null'
+          default: ''
+        hash:
+          type:
+          - string
+          - 'null'
+          default: ''
+        sha256:
+          type:
+          - string
+          - 'null'
+          default: ''
+        createdBy:
+          type:
+          - string
+          - 'null'
+          default: ''
+        isDefaultOption:
+          type: boolean
+        disabled:
+          type: boolean
+      additionalProperties: false
+    NetworkPolicy:
+      type: object
+      properties:
+        networkPolicyId:
+          type:
+          - string
+          - 'null'
+        server:
+          type:
+          - string
+          - 'null'
+        port:
+          type: integer
+          format: int32
+        action:
+          type: integer
+          description: 1 = Permit, 2 = Deny
+          format: int32
+        serverDisplayName:
+          type:
+          - string
+          - 'null'
+      additionalProperties: false
+    ParamsFieldsDto:
+      type: object
+      properties:
+        name:
+          type:
+          - string
+          - 'null'
+          default: filter
+        filterType:
+          type: integer
+          format: int32
+          default: 1
+        fieldType:
+          type: integer
+          format: int32
+          default: 1
+        value:
+          type:
+          - string
+          - 'null'
+          default: Remove White Noise
+        label:
+          type:
+          - string
+          - 'null'
+          default: Filter
+        dropdownLabel:
+          type:
+          - string
+          - 'null'
+          default: Remove White Noise
+        isDropDown:
+          type: boolean
+          default: true
+        guidValue:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          default: null
+        numericValue:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          default: null
+        longValue:
+          type:
+          - integer
+          - 'null'
+          format: int64
+          default: null
+        boolValue:
+          type:
+          - boolean
+          - 'null'
+          default: null
+        dateTimeValue:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          default: null
+        fieldAttributeId:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          default: null
+        listValue:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+          default: null
+        listGuidValue:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+            format: uuid
+          default: null
+        listNumericValue:
+          type:
+          - array
+          - 'null'
+          items:
+            type: integer
+            format: int32
+          default: null
+        listLongValue:
+          type:
+          - array
+          - 'null'
+          items:
+            type: integer
+            format: int64
+          default: null
+        dateTimeInterval:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+            format: date-time
+          default: null
+      additionalProperties: false
+    ActionLogDto:
+      type: object
+      properties:
+        actionLogId:
+          type: integer
+          format: int64
+        eActionLogId:
+          type:
+          - string
+          - 'null'
+        organizationId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        computerId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        dateTime:
+          type: string
+          format: date-time
+        dateTimeImported:
+          type: string
+          format: date-time
+        organizationName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        hostname:
+          type:
+          - string
+          - 'null'
+          default: ''
+        username:
+          type:
+          - string
+          - 'null'
+          default: ''
+        fullPath:
+          type:
+          - string
+          - 'null'
+          default: ''
+        policyName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        actionType:
+          type:
+          - string
+          - 'null'
+          default: ''
+        actionTypeId:
+          type: integer
+          format: int32
+        actionId:
+          type: integer
+          format: int32
+        action:
+          type:
+          - string
+          - 'null'
+          default: ''
+        isMonitorMode:
+          type: boolean
+        monitorMode:
+          type:
+          - string
+          - 'null'
+          default: ''
+        learningModeEndDate:
+          type: string
+          format: date-time
+        policyId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        policyLocation:
+          type:
+          - string
+          - 'null'
+          default: ''
+        policyOrganizationId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        processId:
+          type: integer
+          format: int32
+        processPath:
+          type:
+          - string
+          - 'null'
+          default: ''
+        hash:
+          type:
+          - string
+          - 'null'
+          default: ''
+        createdByProcess:
+          type:
+          - string
+          - 'null'
+          default: ''
+        data:
+          type:
+          - string
+          - 'null'
+          default: ''
+        remotePresence:
+          type: boolean
+        remotePresenceText:
+          type:
+          - string
+          - 'null'
+          default: ''
+        remotePresenceThreatLockerDetected:
+          type: boolean
+        deviceType:
+          type:
+          - string
+          - 'null'
+          default: ''
+        cert:
+          type:
+          - string
+          - 'null'
+          default: ''
+        certs:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+        certExists:
+          type: boolean
+        certificates:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/Certificate'
+        certText:
+          type:
+          - string
+          - 'null'
+          default: ''
+        organizationParents:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/OrganizationParentsDto'
+        applicationOrganizationId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        applicationIsBuiltIn:
+          type:
+          - boolean
+          - 'null'
+        applicationId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        applicationName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        notes:
+          type:
+          - string
+          - 'null'
+          default: ''
+        serialNumber:
+          type:
+          - string
+          - 'null'
+          default: ''
+        encryption:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int64
+        sha256Hash:
+          type:
+          - string
+          - 'null'
+          default: ''
+        policyExists:
+          type: boolean
+        policyEnabled:
+          type: boolean
+        storagePolicyExists:
+          type: boolean
+        nacPolicyExists:
+          type: boolean
+        secureNetworkPolicyExists:
+          type: boolean
+        twPolicyExists:
+          type: boolean
+        webControlPolicyExists:
+          type: boolean
+        cmPolicyExists:
+          type: boolean
+        optionToRequest:
+          type: boolean
+        allowPermitVendorButton:
+          type: boolean
+        effectiveAction:
+          type:
+          - string
+          - 'null'
+          default: ''
+        encryptionStatus:
+          type:
+          - string
+          - 'null'
+          default: ''
+        reportMissing:
+          type: boolean
+        virusTotalCheckName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        virusTotalCheckArgument:
+          type:
+          - string
+          - 'null'
+          default: ''
+        osType:
+          type: integer
+          format: int32
+        isExtension:
+          type: boolean
+        edgeStoreUrl:
+          type:
+          - string
+          - 'null'
+          default: ''
+        chromeStoreUrl:
+          type:
+          - string
+          - 'null'
+          default: ''
+        firefoxStoreUrl:
+          type:
+          - string
+          - 'null'
+          default: ''
+        actionLogCreatedByProcesses:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/ActionLogCreatedByProcessesDto'
+        totalCount:
+          type: integer
+          format: int64
+        lastSortValue:
+          type: integer
+          format: int64
+        networkDirection:
+          type: integer
+          format: int32
+        sourceIPAddress:
+          type:
+          - string
+          - 'null'
+        destinationIPAddress:
+          type:
+          - string
+          - 'null'
+        groupByCount:
+          type: integer
+          format: int32
+        destinationPort:
+          type:
+          - string
+          - 'null'
+        batchId:
+          type:
+          - string
+          - 'null'
+        isProtectedProcess:
+          type: boolean
+        memoryBytes:
+          type: integer
+          format: int64
+        processName:
+          type:
+          - string
+          - 'null'
+        parentProcessId:
+          type: integer
+          format: int32
+        parentProcessName:
+          type:
+          - string
+          - 'null'
+        parentProcessApplicationId:
+          type: string
+          format: uuid
+        parentProcessApplicationName:
+          type:
+          - string
+          - 'null'
+        parentProcessApplicationOrganizationId:
+          type: string
+          format: uuid
+        hasViewComputerPermission:
+          type: boolean
+        allowFileUpload:
+          type: boolean
+        canViewOnSystemLookup:
+          type: boolean
+        systemLookupUrl:
+          type:
+          - string
+          - 'null'
+        hasPolicyData:
+          type: boolean
+          readOnly: true
+        threatLockerItem:
+          $ref: '#/components/schemas/ThreatLockerItemDto'
+        integrationTypeId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        isCloudLog:
+          type: boolean
+          readOnly: true
+        isCloudActionType:
+          type: boolean
+          readOnly: true
+        threatSeverityLevel:
+          type:
+          - string
+          - 'null'
+        engineRatings:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/EngineRating'
+        isVirusTotalUnavailable:
+          type: boolean
+        deleteFileRequestSent:
+          type: boolean
+          readOnly: true
+        isAccessDevice:
+          type: boolean
+      additionalProperties: false
+    PermitApplicationDto:
+      type: object
+      properties:
+        computerId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        computerGroupId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        organizationId:
+          type: string
+          format: uuid
+          default: 00000000-0000-0000-0000-000000000000
+        organizationIds:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+            format: uuid
+          default: '[]'
+        osType:
+          type: integer
+          format: int32
+        userInstance:
+          type:
+          - string
+          - 'null'
+          default: ''
+        approvalRequest:
+          $ref: '#/components/schemas/ApprovalRequestDto'
+        isFromApproval:
+          type: boolean
+          readOnly: true
+        actionLog:
+          $ref: '#/components/schemas/ActionLogDto'
+        isFromActionLog:
+          type: boolean
+          readOnly: true
+        actionType:
+          type:
+          - string
+          - 'null'
+          default: ''
+        isElevationRequest:
+          type: boolean
+        isExtensionRequest:
+          type: boolean
+        edgeStoreUrl:
+          type:
+          - string
+          - 'null'
+          default: ''
+        chromeStoreUrl:
+          type:
+          - string
+          - 'null'
+          default: ''
+        canViewOnSystemLookup:
+          type: boolean
+        systemLookupUrl:
+          type:
+          - string
+          - 'null'
+          default: ''
+        canViewVirusTotal:
+          type: boolean
+        virusTotalUrl:
+          type:
+          - string
+          - 'null'
+          default: ''
+        fileHistoryChecked:
+          type: boolean
+        suggestCustomRule:
+          type:
+          - boolean
+          - 'null'
+        fileDetails:
+          $ref: '#/components/schemas/PermitFileDetails'
+        matchingApplications:
+          $ref: '#/components/schemas/PermitMatchingApplications'
+        policyConditions:
+          $ref: '#/components/schemas/PermitPolicyConditions'
+        policyExpirationDate:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        ringfencingOptions:
+          $ref: '#/components/schemas/AdvRFPolicy'
+        networkExclusions:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/NetworkExclusionDto'
+        ringfenceActionId:
+          type: integer
+          format: int32
+        isRingfenced:
+          type: boolean
+          readOnly: true
+        hasRingfencingAsProduct:
+          type: boolean
+        hasElevation:
+          type: boolean
+        organizationHasElevation:
+          type: boolean
+        elevationStatus:
+          type: integer
+          format: int32
+        elevationExpiration:
+          type: integer
+          format: int32
+        elevationExpirationDate:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        policyLevel:
+          $ref: '#/components/schemas/PermitPolicyLevel'
+        adminNotes:
+          $ref: '#/components/schemas/PermitAdminNotes'
+        applicationList:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/ApplicationOnlineDto'
+        systemAudits:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/SystemAuditItem'
+        allowTMM:
+          type: boolean
+        fileExclusions:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/FileExclusionDto'
+        hasOriginApprovalCenter:
+          type:
+          - boolean
+          - 'null'
+        responseSubject:
+          type:
+          - string
+          - 'null'
+        responseReason:
+          type:
+          - string
+          - 'null'
+        notifyOnResponse:
+          type: boolean
+        isExecutionRequest:
+          type: boolean
+          readOnly: true
+      additionalProperties: false
+    ApprovalRequestTimerDto:
+      type: object
+      properties:
+        approvalRequestId:
+          type: string
+          format: uuid
+        requestDate:
+          type: string
+          format: date-time
+        assignedDate:
+          type: string
+          format: date-time
+        escalatedDate:
+          type: string
+          format: date-time
+        returnedDate:
+          type: string
+          format: date-time
+        reassignedDate:
+          type: string
+          format: date-time
+        actionedDate:
+          type: string
+          format: date-time
+        totalTimeInSeconds:
+          type: integer
+          format: int32
+          default: 0
+      additionalProperties: false
+    EngineRating:
+      type: object
+      properties:
+        name:
+          type:
+          - string
+          - 'null'
+        rating:
+          type:
+          - string
+          - 'null'
+      additionalProperties: false
+    PermitFileDetails:
+      type: object
+      properties:
+        fullPath:
+          type:
+          - string
+          - 'null'
+          default: ''
+        processPath:
+          type:
+          - string
+          - 'null'
+          default: ''
+        hash:
+          type:
+          - string
+          - 'null'
+          default: ''
+        certificates:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/ThreatLockerCertDto'
+        createdByProcesses:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+          default: '[]'
+        filename:
+          type:
+          - string
+          - 'null'
+          default: ''
+        sha256:
+          type:
+          - string
+          - 'null'
+          default: ''
+        date:
+          type: string
+          format: date-time
+        originalHostname:
+          type:
+          - string
+          - 'null'
+          default: ''
+        hostname:
+          type:
+          - string
+          - 'null'
+          default: ''
+        username:
+          type:
+          - string
+          - 'null'
+          default: ''
+        organizationName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        policyName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        applicationName:
+          type:
+          - string
+          - 'null'
+          default: ''
+        requestorReason:
+          type:
+          - string
+          - 'null'
+          default: ''
+        approvalStatus:
+          type:
+          - string
+          - 'null'
+          default: ''
+        approvalBy:
+          type:
+          - string
+          - 'null'
+          default: ''
+        size:
+          type: integer
+          format: int64
+      additionalProperties: false
+    FileExclusionDto:
+      type: object
+      properties:
+        policyId:
+          type: string
+          format: uuid
+        tagItemType:
+          type: integer
+          format: int32
+        path:
+          type:
+          - string
+          - 'null'
+        permission:
+          type: integer
+          format: int32
+      additionalProperties: false
+  securitySchemes:
+    Authorization:
+      type: apiKey
+      description: Please insert Standard Authorization header.
+      name: Authorization
+      in: header
+    ManagedOrganizationId:
+      type: apiKey
+      description: Please insert Managed Organization Id.
+      name: ManagedOrganizationId
+      in: header
+    OverrideManagedOrganizationId:
+      type: apiKey
+      description: Please insert Managed Organization Id.
+      name: OverrideManagedOrganizationId
+      in: header
